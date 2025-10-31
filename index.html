@@ -1,7 +1,56 @@
-<html>
-<head><title>myportfolio</title></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Booking - Client Server</title>
+  <style>
+    body { font-family: Arial; background: #f8f8f8; padding: 20px; }
+    form { background: white; padding: 20px; border-radius: 10px; width: 300px; margin: auto; }
+    input, select, button { width: 100%; padding: 10px; margin: 5px 0; }
+  </style>
+</head>
 <body>
-<h1>Hello! I am a new software enginner.</h1>
-<p>This is my first web page using Git.</p>
+  <h2>Hotel Booking System (Client-Server)</h2>
+  <form id="bookingForm">
+    <label>Full Name</label>
+    <input type="text" id="name" required />
+
+    <label>Check-in Date</label>
+    <input type="date" id="checkin" required />
+
+    <label>Check-out Date</label>
+    <input type="date" id="checkout" required />
+
+    <label>Room Type</label>
+    <select id="roomType">
+      <option>Single</option>
+      <option>Double</option>
+      <option>Suite</option>
+    </select>
+
+    <button type="submit">Book Now</button>
+  </form>
+
+  <script>
+    document.getElementById("bookingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        checkin: document.getElementById("checkin").value,
+        checkout: document.getElementById("checkout").value,
+        roomType: document.getElementById("roomType").value
+      };
+
+      fetch("http://localhost:3000/book", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+      })
+      .then(res => res.json())
+      .then(result => alert("Booking confirmed: " + JSON.stringify(result)))
+      .catch(err => alert("Error: " + err));
+    });
+  </script>
 </body>
 </html>
